@@ -234,7 +234,7 @@ export default function Guide(){
  const closed=state.status==='error'&&state.reason==='closed';
  const webFailure=mockWeb&&(denied||closed);
  const missing=state.status==='noWallet'||webFailure;
- const limit=free?.ended==='free_used';
+ const limit=!busy&&free?.ended==='free_used';
  const pinProjects=!!active&&!busy&&!error&&!limit&&selected.length>0&&!!turns[turns.length-1]?.ids.length;
  const phone=wallet && wallet.kind!=='install';
  function connectWallet(){
@@ -391,7 +391,7 @@ export default function Guide(){
       <Matches ids={matches.map(m=>m.id)} show={browse} close={()=>setOpen(false)}/>
     </section>}
     {busy&&<p role="status">Waiting for AI…</p>}
-    {!limit&&(error||free?.ended)&&<p role="alert">{error||failures[free?.ended??'']}</p>}
+    {!busy&&!limit&&(error||free?.ended)&&<p role="alert">{error||failures[free?.ended??'']}</p>}
     {limit&&<section className="g-limit" role="status">
       <h2>You’ve used all your free answers</h2>
       <p>Connect your ChatGPT, Claude or Gemini account to keep asking questions</p>
@@ -399,7 +399,7 @@ export default function Guide(){
     </div>
     {pinProjects&&<button className="g-view g-pinned" onClick={()=>browse(selected)}>View {selected.length===1?'matching project':selected.length+' matching projects'}<ArrowDown size={16}/></button>}
     {!pinProjects&&!connected&&active&&<button className={error?'g-switch g-alternative':'g-switch'} disabled={busy} onClick={()=>go('connect')}>{error?"Connect your AI instead":"Use your own AI instead"} <ArrowRight size={16}/></button>}
-    {state.status==='checking'?<p role="status">Checking available connections…</p>:active?<form onSubmit={e=>{e.preventDefault();void send()}}>
+    {state.status==='checking'?<p role="status">Checking available connections…</p>:(active||busy)?<form onSubmit={e=>{e.preventDefault();void send()}}>
      <textarea aria-label="Your question" placeholder="Ask a question or paste a public job description…" rows={2} maxLength={12000} disabled={busy} value={draft} onChange={e=>edit(e.target.value)} />
      {busy?<button type="button" onClick={()=>controller.current?.abort()} aria-label="Stop answer"><span aria-hidden="true" className="g-stop" /></button>:<button disabled={!draft.trim()} aria-label={error?'Resend question':'Send question'}><ArrowUp size={21}/></button>}
     </form>:<div className="g-end">

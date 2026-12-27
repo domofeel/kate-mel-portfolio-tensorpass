@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, Copy, Info, Menu, X } from 'lucide-react';
 import { projects } from '../data/projects';
 
-
 const EMAIL = 'domofeel@gmail.com';
 const EMAIL_COPIED_EVENT = 'portfolio:email-copied';
 const CV_FILE = 'CV_Ekaterina_Melnikova.pdf';
@@ -100,7 +99,7 @@ const projectMenuLabels: Record<string, string> = {
   'weather-integration': 'Weather integration',
   notifications: 'Notifications',
   'wall-tablet': 'Wall tablet',
-  'smart-scenarios': 'Smart scenarious',
+  'smart-scenarios': 'Smart scenarios',
 };
 
 export const Navbar = () => {
