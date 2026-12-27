@@ -27,10 +27,7 @@ const steps=[
  {key:'connect',label:'Connect',hint:'Try installing AI Wallet, then choose whether to approve this site.'},
  {key:'recover',label:'Retry',hint:'The provider is unavailable. Send the saved question again.'}
 ];
-const tour=preview?steps.find(step=>step.key===new URLSearchParams(location.search).get('tour')):undefined;
-const showExampleMatch = preview && (tour?tour.key==='match':new URLSearchParams(location.search).get('example')==='match');
-const retrySample=tour?.key==='recover';
-const installSample=tour?.key==='connect';
+const initialTour=preview?steps.find(step=>step.key===new URLSearchParams(location.search).get('tour')):undefined;
 const returning = !preview && location.protocol !== 'file:' && isSignInReturn(location.href);
 let client: AiConnect | undefined;
 function getClient() {
@@ -42,8 +39,24 @@ const intro = 'You are Kate Melnikova’s portfolio guide. Use only these portfo
 type View = 'menu'|'example'|'connect'|'chat';
 type Turn = {question:string; answer:string; ids:string[]};
 export default function Guide(){
+ const [open,setOpen]=useState(returning);
+ const [tour,setTour]=useState(initialTour);
+ const [revision,restart]=useState(0);
+ function switchTour(step:typeof steps[number]){
+   window.history.replaceState(window.history.state,'','?guide=preview&tour='+step.key+window.location.hash);
+   setTour(step);
+   restart(n=>n+1);
+ }
+ return <div key={revision}><GuidePanel open={open} setOpen={setOpen} tour={tour} switchTour={switchTour}/></div>;
+}
+
+function GuidePanel({open,setOpen,tour,switchTour}:{
+ open:boolean;setOpen:(open:boolean)=>void;tour:typeof initialTour;switchTour:(step:typeof steps[number])=>void;
+}){
  const {pathname}=useLocation();
- const [open,setOpen]=useState(returning||preview||new URLSearchParams(location.search).get('guide')==='live');
+ const showExampleMatch = preview && (tour?tour.key==='match':new URLSearchParams(location.search).get('example')==='match');
+ const retrySample=tour?.key==='recover';
+ const installSample=tour?.key==='connect';
  const [view,setView]=useState<View>(installSample||returning?'connect':preview?'chat':'menu');
  const [example,setExample]=useState(examples[0]);
  const navigate=useNavigate();
@@ -271,7 +284,10 @@ export default function Guide(){
    <header>
     {preview&&<div className="g-preview">{tour?<div className="g-tour">
        <div>Interactive prototype · Simulated · No credits used</div>
-       <div className="g-tour-steps">{steps.map((step,i)=><a key={step.key} aria-current={step===tour?'step':undefined} href={'?guide=preview&tour='+step.key}>{i+1}. {step.label}</a>)}</div>
+       <div className="g-tour-steps">{steps.map((step,i)=><a key={step.key} aria-current={step===tour?'step':undefined} href={'?guide=preview&tour='+step.key} onClick={e=>{
+         if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+         e.preventDefault();switchTour(step);
+       }}>{i+1}. {step.label}</a>)}</div>
        <div className="g-tour-hint" aria-live="polite">{pending?'Choose a simulated outcome below':connected?'Open the ⋯ menu to manage access or try another scenario':view==='connect'?(missing?'Try “'+installLabel+'” or explore sign-in options below':denied||closed?'Try connecting again or choose another scenario':'Continue to simulate the approval window'):view!=='chat'?'Choose a scenario above to restart':pinProjects?'View matches, use the arrows, then tap the project name to return.':limit?'Choose another scenario above to continue':tour.hint}</div>
       </div>:<>Simulation
       <select aria-label="Preview scenario" value={scenario} onChange={e=>simulate(e.target.value as Scenario,true)}>

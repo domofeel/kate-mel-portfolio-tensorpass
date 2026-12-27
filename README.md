@@ -4,6 +4,8 @@ A product design experiment by Ekaterina Melnikova built with TensorPass AI Conn
 
 [Live integration](https://kate-mel-portfolio-tensorpass.vercel.app/?guide=live) · [Interactive prototype](https://kate-mel-portfolio-tensorpass.vercel.app/?guide=preview&tour=match)
 
+In either version, click **Ask about my experience and projects** at the bottom of the page to open the guide.
+
 ## What can a recruiter do here?
 
 Paste a public job description, see supporting evidence and gaps, and explore the recommended projects directly on the page. The chat collapses while you move between matches. Select the project name in the bottom bar to return to the conversation.
