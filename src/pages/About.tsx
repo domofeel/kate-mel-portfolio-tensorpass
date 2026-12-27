@@ -1,0 +1,87 @@
+import { motion } from 'motion/react';
+import { portfolioContent, portfolioVariant } from '../config/portfolio';
+
+const remainingExperience = [
+  { period: 'Aug 2021 - Dec 2021', company: 'ServiceHub', role: 'UX/UI Designer', focus: 'Fintech SaaS • Banking app' },
+  { period: 'Oct 2020 - Dec 2021', company: 'Apple Concierge', role: 'UX/UI Designer', focus: 'B2B and B2C mobile products' },
+  { period: 'May 2020 - Sep 2020', company: 'CTC Media', role: 'Web Designer', focus: 'Marketplace UX/UI' },
+  { period: '2019 - 2020', company: 'Tradesoft company', role: 'Web Designer', focus: 'Web and interface design' },
+];
+
+const productExperience = [
+  {
+    period: 'Jan 2022 - Now',
+    company: 'Zhelezno',
+    role: 'Product Designer',
+    focus: 'Research • Complex workflows • Mobile products • B2B SaaS • Admin tools • Design systems',
+  },
+  ...remainingExperience,
+];
+
+const uxUiExperience = [
+  {
+    period: 'Jan 2022 - Now',
+    company: 'Zhelezno',
+    role: 'UX/UI Designer',
+    focus: 'Research • Complex workflows • Mobile products • B2B SaaS • Admin tools • Design systems',
+  },
+  ...remainingExperience,
+];
+
+export default function About() {
+  const experience = portfolioVariant === 'ux-ui' ? uxUiExperience : productExperience;
+
+  return (
+    <main data-typography="prose" className="w-full bg-[#181818]">
+      <div className="mx-auto w-full max-w-[1280px] px-[clamp(24px,6.25vw,80px)] pb-[clamp(104px,11vw,144px)] pt-[clamp(150px,15vw,192px)]">
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: 'easeOut' }}
+        className="grid grid-cols-1 items-start gap-12 border-t border-white/35 pt-[42px] lg:grid-cols-[minmax(320px,412px)_minmax(0,1fr)] lg:gap-[clamp(48px,5vw,72px)]"
+      >
+        <div>
+          <h1 className="text-[36px] font-normal leading-[1.15] tracking-[-0.035em] text-white">Kate Mel</h1>
+          <p className={`mt-1 text-[20px] font-light leading-[1.35] text-white/65 ${portfolioVariant === 'product' ? 'italic' : ''}`}>
+            {portfolioContent.specialty}
+          </p>
+
+          <div className="mt-5 space-y-6 text-[20px] font-light leading-[1.55] text-white/80">
+            {portfolioContent.about.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+
+        <div className="overflow-hidden bg-[#6f9a80]">
+          <img src="./kate-mel.avif" alt="Kate Mel" className="block aspect-[3/4] h-auto w-full object-cover" />
+        </div>
+      </motion.section>
+
+      <motion.section
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.7, ease: 'easeOut' }}
+        className="mt-[clamp(104px,14vw,176px)]"
+      >
+        <h2 className="text-[36px] font-normal leading-[1.15] tracking-[-0.035em] text-white">Experience</h2>
+
+        <div className="mt-12 border-t border-white/25">
+          {experience.map((item) => (
+            <div
+              key={`${item.company}-${item.period}`}
+              className="grid grid-cols-1 gap-2 border-b border-white/15 py-7 text-[16px] font-light leading-[1.4] text-white/80 sm:grid-cols-2 lg:grid-cols-[0.8fr_0.95fr_0.95fr_1.2fr] lg:gap-8"
+            >
+              <p className="text-white/55">{item.period}</p>
+              <p className="text-white">{item.company}</p>
+              <p>{item.role}</p>
+              <p className="text-white/55">{item.focus}</p>
+            </div>
+          ))}
+        </div>
+      </motion.section>
+      </div>
+    </main>
+  );
+}
